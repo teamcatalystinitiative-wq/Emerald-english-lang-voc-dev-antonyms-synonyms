@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emerald Digital Academy CBT Lite - Vocabulary Development</title>
+  <style>
+    :root {
+      --bg-1: #032d1e;
+      --bg-2: #0b6b49;
+      --bg-3: #16a36a;
+      --accent: #27d08a;
+      --accent-soft: rgba(39, 208, 138, 0.18);
+      --text: #f7fffb;
+      --muted: #d7f4e7;
+      --card: rgba(255, 255, 255, 0.14);
+      --card-strong: rgba(255, 255, 255, 0.2);
+      --border: rgba(255, 255, 255, 0.22);
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+      --danger: #ff7070;
+      --warning: #ffe089;
+      --success: #8effc9;
+      --current: #8bc8ff;
+      --grey: rgba(255,255,255,0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.12), transparent 28%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      padding: 28px 18px 36px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      gap: 24px;
+      align-items: start;
+      grid-template-columns: 1.05fr 0.95fr;
+      padding-top: 20px;
+    }
+
+    .hero-card,
+    .glass,
+    .summary-card,
+    .review-card,
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 5vw, 4.1rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7;
+      font-size: 1rem;
+      max-width: 62ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .meta-pill {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .meta-pill .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 8px;
+    }
+
+    .meta-pill .value {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .form-card {
+      padding: 28px;
+      align-self: stretch;
+    }
+
+    .form-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.55rem;
+    }
+
+    .form-card p {
+      margin-top: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .field {
+      margin-top: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 15px 16px;
+      border-radius: 16px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .field input::placeholder {
+      color: rgba(255,255,255,0.62);
+    }
+
+    .field select option {
+      color: #0c2e21;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.58;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a8ffd7 0%, #27d08a 100%);
+      color: #083322;
+      box-shadow: 0 10px 24px rgba(39, 208, 138, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ffc2c2 0%, #ff7070 100%);
+      color: #481111;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .exam-shell {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      align-items: start;
+    }
+
+    .exam-main {
+      min-width: 0;
+    }
+
+    .top-bar {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sticky-timer {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      margin-left: auto;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(7, 49, 33, 0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      min-width: 170px;
+      text-align: center;
+    }
+
+    .timer-label {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .timer-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .question-card {
+      padding: 28px;
+    }
+
+    .question-top {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .question-number {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      font-size: 0.88rem;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .question-text {
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      line-height: 1.65;
+      margin: 0 0 20px;
+      color: #ffffff;
+    }
+
+    .options {
+      display: grid;
+      gap: 14px;
+    }
+
+    .option {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      text-align: left;
+    }
+
+    .option:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .option.selected {
+      background: rgba(39, 208, 138, 0.22);
+      border-color: rgba(168, 255, 215, 0.5);
+      box-shadow: 0 12px 28px rgba(39, 208, 138, 0.18);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      color: #083322;
+      background: #d8fff0;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .palette-card {
+      padding: 20px;
+      position: sticky;
+      top: 104px;
+    }
+
+    .palette-card h4 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .palette-card p {
+      color: var(--muted);
+      margin-top: 0;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .legend {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 16px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .legend-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .palette-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: var(--grey);
+      color: var(--text);
+      font-weight: 800;
+      padding: 0;
+    }
+
+    .palette-btn.answered {
+      background: rgba(108, 255, 185, 0.28);
+      color: #ffffff;
+    }
+
+    .palette-btn.current {
+      background: rgba(139, 200, 255, 0.38);
+      border-color: rgba(139, 200, 255, 0.65);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .summary-card {
+      padding: 22px;
+    }
+
+    .summary-card .label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 10px;
+    }
+
+    .summary-card .value {
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-weight: 800;
+    }
+
+    .summary-banner {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .summary-banner h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    .summary-banner p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .review-card {
+      padding: 22px;
+    }
+
+    .review-top {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .status-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .status-correct {
+      background: rgba(108, 255, 185, 0.22);
+      color: var(--success);
+    }
+
+    .status-wrong {
+      background: rgba(255, 112, 112, 0.16);
+      color: #ffd0d0;
+    }
+
+    .status-unanswered {
+      background: rgba(255, 224, 137, 0.15);
+      color: #fff2bf;
+    }
+
+    .answer-block {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.65;
+    }
+
+    .answer-block strong {
+      color: #ffffff;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(460px, 100%);
+      padding: 28px;
+    }
+
+    .modal-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+    }
+
+    .modal-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .small-note {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.74);
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .exam-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .palette-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .screen {
+        padding: 18px 12px 28px;
+      }
+
+      .hero-card,
+      .form-card,
+      .question-card,
+      .palette-card,
+      .summary-banner,
+      .summary-card,
+      .review-card {
+        border-radius: 22px;
+      }
+
+      .meta-grid,
+      .summary-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .nav-row {
+        flex-direction: column;
+      }
+
+      .nav-row > div {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .nav-row button {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .meta-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .sticky-timer {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section id="landing-screen" class="screen active">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="brand-chip">Emerald Digital Academy CBT Lite</div>
+          <h1>Emerald Digital Academy CBT Practice System</h1>
+          <h2>Simple • Smart • Beautiful • Exam-Ready</h2>
+          <p>
+            Welcome to the English Language CBT for <strong>SS 1–3</strong>.
+            This quiz covers <strong>Vocabulary Development</strong> with focus on
+            <strong>Synonyms and Antonyms</strong>. Read each question carefully, choose the best option,
+            and manage your time well. The test will submit automatically when the timer reaches <strong>00:00</strong>.
+          </p>
+
+          <div class="meta-grid">
+            <div class="meta-pill">
+              <div class="label">Subject</div>
+              <div class="value">English Language</div>
+            </div>
+            <div class="meta-pill">
+              <div class="label">Topic</div>
+              <div class="value">Vocabulary Development</div>
+            </div>
+            <div class="meta-pill">
+              <div class="label">Sub-topic</div>
+              <div class="value">Antonyms and Synonyms</div>
+            </div>
+            <div class="meta-pill">
+              <div class="label">Format</div>
+              <div class="value">40 Questions • 20 Minutes • 100 Marks</div>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            Created by: <strong>Jacinta Njideka Ewuzie</strong><br />
+            Powered by: <strong>Emerald Digital Academy</strong>
+          </div>
+        </div>
+
+        <div class="form-card glass">
+          <h3>Start Test</h3>
+          <p>Enter your details below to begin your vocabulary development quiz.</p>
+
+          <div class="field">
+            <label for="candidate-name">Full Name</label>
+            <input id="candidate-name" type="text" placeholder="Enter candidate full name" />
+          </div>
+
+          <div class="field">
+            <label for="candidate-group">Class / Group</label>
+            <select id="candidate-group">
+              <option value="SS 1–3">SS 1–3</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button id="start-btn" class="btn-primary">Start Test</button>
+          </div>
+
+          <div class="small-note">
+            This CBT contains 40 questions. Each question carries 2.5 marks.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam-screen" class="screen">
+    <div class="container">
+      <div class="top-bar">
+        <div class="brand-chip">English Language • Vocabulary Development • SS 1–3</div>
+        <div class="sticky-timer">
+          <span class="timer-label">Time Remaining</span>
+          <span id="timer-display" class="timer-value">20:00</span>
+        </div>
+      </div>
+
+      <div class="exam-shell">
+        <div class="exam-main">
+          <div class="question-card glass">
+            <div class="question-top">
+              <div id="question-number" class="question-number">Question 1 of 40</div>
+              <div id="section-badge" class="section-badge">Section</div>
+            </div>
+            <p id="question-text" class="question-text"></p>
+            <div id="options-container" class="options"></div>
+
+            <div class="nav-row">
+              <div>
+                <button id="prev-btn" class="btn-secondary">Previous</button>
+                <button id="next-btn" class="btn-primary">Next</button>
+              </div>
+              <button id="submit-btn" class="btn-danger">Submit Test</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="palette-card glass">
+          <h4>Question Palette</h4>
+          <p>Grey = unanswered, green = answered, blue = current question.</p>
+
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(255,255,255,0.25)"></span> Unanswered</div>
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(108, 255, 185, 0.4)"></span> Answered</div>
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(139, 200, 255, 0.55)"></span> Current</div>
+          </div>
+
+          <div id="palette-grid" class="palette-grid"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="result-screen" class="screen">
+    <div class="container">
+      <div class="summary-banner glass">
+        <h2>Quiz Result Summary</h2>
+        <p id="result-meta"></p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="label">Score</div>
+          <div id="score-value" class="value">0/40</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Percentage</div>
+          <div id="percentage-value" class="value">0%</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Marks Obtained</div>
+          <div id="marks-value" class="value">0/100</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Correct Answers</div>
+          <div id="correct-value" class="value">0</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Wrong Answers</div>
+          <div id="wrong-value" class="value">0</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Unattempted Questions</div>
+          <div id="unattempted-value" class="value">0</div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top: 22px;">
+        <button id="restart-btn" class="btn-primary">Restart Test</button>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </section>
+
+  <div id="submit-modal" class="modal">
+    <div class="modal-card">
+      <h3>Submit Test?</h3>
+      <p>Are you sure you want to submit your test?</p>
+      <div class="btn-row">
+        <button id="cancel-submit-btn" class="btn-secondary">Cancel</button>
+        <button id="confirm-submit-btn" class="btn-danger">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questionBank = [
+  {
+    "section": "Synonyms",
+    "question": "Everybody condemned the <u>ignoble</u> role he played in the whole affair.",
+    "options": [
+      "embarrassing",
+      "extraordinary",
+      "dishonourable",
+      "honorary"
+    ],
+    "answer": "dishonourable",
+    "explanation": "“Ignoble” means dishonourable, shameful, or lacking integrity.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "Frogs usually <u>hibernate</u> in cool places.",
+    "options": [
+      "hide",
+      "relax",
+      "rest",
+      "reproduce"
+    ],
+    "answer": "rest",
+    "explanation": "“Hibernate” means to spend a period of inactivity or rest, especially during cold weather.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "My speech at the occasion was <u>misconstrued</u> and that was responsible for the misgiving.",
+    "options": [
+      "misquoted",
+      "misrepresented",
+      "misreported",
+      "misunderstood"
+    ],
+    "answer": "misunderstood",
+    "explanation": "“Misconstrued” means misunderstood or interpreted wrongly.",
+    "correctIndex": 3
+  },
+  {
+    "section": "Synonyms",
+    "question": "He gave <u>nebulous</u> reasons for his actions.",
+    "options": [
+      "incorrect",
+      "vague",
+      "clear",
+      "precise"
+    ],
+    "answer": "vague",
+    "explanation": "“Nebulous” means vague, unclear, or ill-defined.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Synonyms",
+    "question": "The advice his friend gave him was <u>priceless</u>.",
+    "options": [
+      "worthless",
+      "useful",
+      "invaluable",
+      "helpful"
+    ],
+    "answer": "invaluable",
+    "explanation": "“Priceless” means extremely valuable or invaluable.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "The politician promptly <u>repudiated</u> the claim of his opponent.",
+    "options": [
+      "refuted",
+      "disowned",
+      "accepted",
+      "refused"
+    ],
+    "answer": "refuted",
+    "explanation": "“Repudiated” means rejected or refuted.",
+    "correctIndex": 0
+  },
+  {
+    "section": "Synonyms",
+    "question": "He employed <u>unorthodox</u> methods to fight his opponent and he defeated him.",
+    "options": [
+      "crude",
+      "unconventional",
+      "dishonest",
+      "aggressive"
+    ],
+    "answer": "unconventional",
+    "explanation": "“Unorthodox” means unconventional or not following established practice.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Synonyms",
+    "question": "The policeman was commended and promoted for his deeds of <u>prowess</u>.",
+    "options": [
+      "goodness",
+      "warfare",
+      "diligence",
+      "courage"
+    ],
+    "answer": "courage",
+    "explanation": "“Prowess” refers to bravery, courage, or exceptional ability.",
+    "correctIndex": 3
+  },
+  {
+    "section": "Synonyms",
+    "question": "Last year, farmers complained of <u>a lean</u> harvest.",
+    "options": [
+      "an abundant",
+      "a thin",
+      "a poor",
+      "a surplus"
+    ],
+    "answer": "a poor",
+    "explanation": "“A lean harvest” means a poor or meagre harvest.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "Many youths usually <u>disregard</u> the advice of the elders much to their chagrin.",
+    "options": [
+      "disrespect",
+      "disobey",
+      "ignore",
+      "question"
+    ],
+    "answer": "ignore",
+    "explanation": "“Disregard” means ignore or pay no attention to.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "The <u>renowned</u> playwright was given the Nobel award.",
+    "options": [
+      "hardworking",
+      "fascinating",
+      "famous",
+      "wonderful"
+    ],
+    "answer": "famous",
+    "explanation": "“Renowned” means famous or widely known.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "The recent events in the country are <u>catastrophic</u>.",
+    "options": [
+      "disastrous",
+      "unfortunate",
+      "evil",
+      "embarrassing"
+    ],
+    "answer": "disastrous",
+    "explanation": "“Catastrophic” means disastrous or causing great damage.",
+    "correctIndex": 0
+  },
+  {
+    "section": "Synonyms",
+    "question": "The points he made are not <u>germane</u> to the issue being discussed.",
+    "options": [
+      "contradictory",
+      "relevant",
+      "useful",
+      "realistic"
+    ],
+    "answer": "relevant",
+    "explanation": "“Germane” means relevant or closely related.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Synonyms",
+    "question": "The attempt by the robbers to break into the bank was <u>futile</u>.",
+    "options": [
+      "successful",
+      "offensive",
+      "hostile",
+      "fruitless"
+    ],
+    "answer": "fruitless",
+    "explanation": "“Futile” means fruitless or unsuccessful.",
+    "correctIndex": 3
+  },
+  {
+    "section": "Synonyms",
+    "question": "I can't <u>stand</u> that man; he smokes a lot.",
+    "options": [
+      "agree with",
+      "tolerate",
+      "understand",
+      "encourage"
+    ],
+    "answer": "tolerate",
+    "explanation": "“Stand” in this context means tolerate.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Synonyms",
+    "question": "Old people are <u>revered</u> for their wisdom.",
+    "options": [
+      "respected",
+      "feared",
+      "preferred",
+      "famous"
+    ],
+    "answer": "respected",
+    "explanation": "“Revered” means deeply respected.",
+    "correctIndex": 0
+  },
+  {
+    "section": "Synonyms",
+    "question": "One of the <u>fatal</u> diseases in Africa is tuberculosis.",
+    "options": [
+      "serious",
+      "frightening",
+      "deadly",
+      "terrible"
+    ],
+    "answer": "deadly",
+    "explanation": "“Fatal” means deadly.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "Corruption in any form should not be tolerated as it is <u>detrimental</u> to the welfare of any society or community.",
+    "options": [
+      "inconvenient",
+      "unfortunate",
+      "injurious",
+      "useless"
+    ],
+    "answer": "injurious",
+    "explanation": "“Detrimental” means harmful or injurious.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Synonyms",
+    "question": "The popular politician has been <u>incarcerated</u>.",
+    "options": [
+      "arrested",
+      "pardoned",
+      "cautioned",
+      "imprisoned"
+    ],
+    "answer": "imprisoned",
+    "explanation": "“Incarcerated” means imprisoned.",
+    "correctIndex": 3
+  },
+  {
+    "section": "Synonyms",
+    "question": "Relations of the victims of the plane crash made frantic efforts to identify their relations by carefully examining the <u>charred</u> remains.",
+    "options": [
+      "burnt",
+      "rotten",
+      "dead",
+      "broken"
+    ],
+    "answer": "burnt",
+    "explanation": "“Charred” means burnt or scorched.",
+    "correctIndex": 0
+  },
+  {
+    "section": "Antonyms",
+    "question": "The crops which the farmer <u>planted</u> were _____ by a group of rascals.",
+    "options": [
+      "weeded",
+      "destroyed",
+      "uprooted",
+      "cultivated"
+    ],
+    "answer": "uprooted",
+    "explanation": "If crops are planted, the opposite action is to uproot them.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Antonyms",
+    "question": "The drug he took seems to be _____ his illness instead of <u>alleviating</u> it.",
+    "options": [
+      "destroying",
+      "aggravating",
+      "relieving",
+      "nauseating"
+    ],
+    "answer": "aggravating",
+    "explanation": "“Alleviating” means reducing or relieving. The opposite is aggravating.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Antonyms",
+    "question": "The management of any establishment should be _____ their workers' welfare rather than being <u>indifferent to</u> it.",
+    "options": [
+      "interested in",
+      "careful of",
+      "concerned about",
+      "opposed to"
+    ],
+    "answer": "concerned about",
+    "explanation": "Someone who is indifferent is unconcerned. The opposite is concerned about.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Antonyms",
+    "question": "The principal asked the student to give him a <u>concise</u> account of the incident and avoid being _____.",
+    "options": [
+      "interesting",
+      "funny",
+      "verbose",
+      "exalting"
+    ],
+    "answer": "verbose",
+    "explanation": "“Concise” means brief. The opposite is verbose.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Antonyms",
+    "question": "By evening the fish which the trader <u>purchased</u> in the morning had been _____.",
+    "options": [
+      "destroyed",
+      "distributed",
+      "sold",
+      "vandalised"
+    ],
+    "answer": "sold",
+    "explanation": "The opposite transaction of purchasing is selling.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Antonyms",
+    "question": "The little boy was able to _____ the candle light which his father had <u>kindled</u>.",
+    "options": [
+      "ignite",
+      "extinguish",
+      "switch",
+      "destroy"
+    ],
+    "answer": "extinguish",
+    "explanation": "“Kindled” means lit. The opposite is extinguished.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Antonyms",
+    "question": "<u>Initially</u> I thought the strict man hated me but I _____ discovered that he really loved me.",
+    "options": [
+      "eventually",
+      "firstly",
+      "really",
+      "now"
+    ],
+    "answer": "eventually",
+    "explanation": "“Initially” contrasts with “eventually.”",
+    "correctIndex": 0
+  },
+  {
+    "section": "Antonyms",
+    "question": "The elders should try as much as possible to <u>motivate</u> the youths rather than _____ them.",
+    "options": [
+      "destroy",
+      "harm",
+      "punish",
+      "discourage"
+    ],
+    "answer": "discourage",
+    "explanation": "The opposite of motivate is discourage.",
+    "correctIndex": 3
+  },
+  {
+    "section": "Antonyms",
+    "question": "The comments which the principal made about the teacher seemed <u>innocuous</u> at first but on second thought the teacher considered them _____.",
+    "options": [
+      "useful",
+      "harmful",
+      "helpful",
+      "polite"
+    ],
+    "answer": "harmful",
+    "explanation": "“Innocuous” means harmless. The opposite is harmful.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Antonyms",
+    "question": "The _____ services offered by the new banks contrast sharply with the <u>manual</u> operations of the old ones.",
+    "options": [
+      "electrical",
+      "mechanical",
+      "condensed",
+      "computerised"
+    ],
+    "answer": "computerised",
+    "explanation": "The opposite of manual operations is computerised operations.",
+    "correctIndex": 3
+  },
+  {
+    "section": "Antonyms",
+    "question": "He hid his <u>enmity</u> with a pretence of _____.",
+    "options": [
+      "affection",
+      "friendship",
+      "cordiality",
+      "kindness"
+    ],
+    "answer": "friendship",
+    "explanation": "“Enmity” means hostility. The opposite is friendship.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Antonyms",
+    "question": "The accused <u>denied</u> having murdered his friend though he _____ he had visited him on the day he was murdered.",
+    "options": [
+      "accepted",
+      "consented",
+      "concealed",
+      "agreed"
+    ],
+    "answer": "accepted",
+    "explanation": "The opposite of denied is accepted or admitted.",
+    "correctIndex": 0
+  },
+  {
+    "section": "Antonyms",
+    "question": "Whereas Mr Tony is quite <u>mean</u> with donations, his wife is quite _____.",
+    "options": [
+      "kindly",
+      "frugal",
+      "generous",
+      "miserly"
+    ],
+    "answer": "generous",
+    "explanation": "A mean person is stingy; the opposite is generous.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Antonyms",
+    "question": "The two men fighting over the piece of land paraded a receipt but one was <u>authentic</u> and the other _____.",
+    "options": [
+      "real",
+      "genuine",
+      "feasible",
+      "fake"
+    ],
+    "answer": "fake",
+    "explanation": "The opposite of authentic is fake.",
+    "correctIndex": 3
+  },
+  {
+    "section": "Antonyms",
+    "question": "If you want to be clearly understood your speech must be <u>explicit</u> and not _____.",
+    "options": [
+      "long",
+      "wordy",
+      "vague",
+      "flamboyant"
+    ],
+    "answer": "vague",
+    "explanation": "“Explicit” means clear. The opposite is vague.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Antonyms",
+    "question": "There was <u>chaos</u> all over the place and the police had to work extra hard to restore _____.",
+    "options": [
+      "order",
+      "peace",
+      "calmness",
+      "quietness"
+    ],
+    "answer": "order",
+    "explanation": "The direct opposite of chaos is order.",
+    "correctIndex": 0
+  },
+  {
+    "section": "Antonyms",
+    "question": "As the invading soldiers <u>advanced</u>, the opposing ones _____.",
+    "options": [
+      "attacked",
+      "retreated",
+      "prepared",
+      "retrogressed"
+    ],
+    "answer": "retreated",
+    "explanation": "The opposite of advancing is retreating.",
+    "correctIndex": 1
+  },
+  {
+    "section": "Antonyms",
+    "question": "The seemingly <u>unrepentant</u> student eventually showed some _____ for his offence.",
+    "options": [
+      "apathy",
+      "abrasiveness",
+      "remorse",
+      "pain"
+    ],
+    "answer": "remorse",
+    "explanation": "An unrepentant person shows no remorse. The opposite is remorse.",
+    "correctIndex": 2
+  },
+  {
+    "section": "Antonyms",
+    "question": "He became quite <u>exhausted</u> after the marathon race and he needed something to _____ him.",
+    "options": [
+      "rejuvenate",
+      "replace",
+      "refill",
+      "recuperate"
+    ],
+    "answer": "rejuvenate",
+    "explanation": "To rejuvenate is to restore energy to someone who is exhausted.",
+    "correctIndex": 0
+  },
+  {
+    "section": "Antonyms",
+    "question": "The politicians usually live in <u>affluence</u> whilst many of those who voted them into power live in _____.",
+    "options": [
+      "misery",
+      "suffering",
+      "paucity",
+      "poverty"
+    ],
+    "answer": "poverty",
+    "explanation": "The opposite of affluence is poverty.",
+    "correctIndex": 3
+  }
+];
+
+    const config = {
+      durationMinutes: 20,
+      marksPerQuestion: 2.5,
+      subject: "English Language",
+      topic: "Vocabulary Development",
+      subTopic: "Antonyms and Synonyms",
+      classRange: "SS 1–3"
+    };
+
+    const state = {
+      candidateName: "",
+      candidateGroup: "SS 1–3",
+      questions: [],
+      answers: [],
+      currentIndex: 0,
+      remainingSeconds: config.durationMinutes * 60,
+      timerId: null,
+      submitted: false
+    };
+
+    const els = {
+      landingScreen: document.getElementById("landing-screen"),
+      examScreen: document.getElementById("exam-screen"),
+      resultScreen: document.getElementById("result-screen"),
+      candidateName: document.getElementById("candidate-name"),
+      candidateGroup: document.getElementById("candidate-group"),
+      startBtn: document.getElementById("start-btn"),
+      timerDisplay: document.getElementById("timer-display"),
+      questionNumber: document.getElementById("question-number"),
+      sectionBadge: document.getElementById("section-badge"),
+      questionText: document.getElementById("question-text"),
+      optionsContainer: document.getElementById("options-container"),
+      prevBtn: document.getElementById("prev-btn"),
+      nextBtn: document.getElementById("next-btn"),
+      submitBtn: document.getElementById("submit-btn"),
+      paletteGrid: document.getElementById("palette-grid"),
+      submitModal: document.getElementById("submit-modal"),
+      cancelSubmitBtn: document.getElementById("cancel-submit-btn"),
+      confirmSubmitBtn: document.getElementById("confirm-submit-btn"),
+      resultMeta: document.getElementById("result-meta"),
+      scoreValue: document.getElementById("score-value"),
+      percentageValue: document.getElementById("percentage-value"),
+      marksValue: document.getElementById("marks-value"),
+      correctValue: document.getElementById("correct-value"),
+      wrongValue: document.getElementById("wrong-value"),
+      unattemptedValue: document.getElementById("unattempted-value"),
+      reviewList: document.getElementById("review-list"),
+      restartBtn: document.getElementById("restart-btn")
+    };
+
+    function shuffleArray(input) {
+      const arr = [...input];
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function prepareQuestions() {
+      return questionBank.map((item) => {
+        const indexedOptions = item.options.map((option, index) => ({ option, originalIndex: index }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const newCorrectIndex = shuffledOptions.findIndex((entry) => entry.originalIndex === item.correctIndex);
+
+        return {
+          ...item,
+          options: shuffledOptions.map((entry) => entry.option),
+          correctIndex: newCorrectIndex
+        };
+      });
+    }
+
+    function formatTime(totalSeconds) {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function showScreen(screen) {
+      [els.landingScreen, els.examScreen, els.resultScreen].forEach((el) => el.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    function renderPalette() {
+      els.paletteGrid.innerHTML = "";
+      state.questions.forEach((_, index) => {
+        const btn = document.createElement("button");
+        btn.className = "palette-btn";
+        if (state.answers[index] !== null) btn.classList.add("answered");
+        if (index === state.currentIndex) btn.classList.add("current");
+        btn.textContent = index + 1;
+        btn.addEventListener("click", () => {
+          state.currentIndex = index;
+          renderQuestion();
+        });
+        els.paletteGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      els.questionNumber.textContent = `Question ${state.currentIndex + 1} of ${state.questions.length}`;
+      els.sectionBadge.textContent = q.section;
+      els.questionText.innerHTML = q.question;
+      els.optionsContainer.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((option, index) => {
+        const optionBtn = document.createElement("button");
+        optionBtn.className = "option";
+        if (state.answers[state.currentIndex] === index) {
+          optionBtn.classList.add("selected");
+        }
+        optionBtn.innerHTML = `
+          <span class="option-letter">${letters[index]}</span>
+          <span class="option-text">${option}</span>
+        `;
+        optionBtn.addEventListener("click", () => {
+          state.answers[state.currentIndex] = index;
+          renderQuestion();
+          renderPalette();
+        });
+        els.optionsContainer.appendChild(optionBtn);
+      });
+
+      els.prevBtn.disabled = state.currentIndex === 0;
+      els.nextBtn.disabled = state.currentIndex === state.questions.length - 1;
+      renderPalette();
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      state.timerId = window.setInterval(() => {
+        state.remainingSeconds -= 1;
+        if (state.remainingSeconds <= 0) {
+          state.remainingSeconds = 0;
+          updateTimerDisplay();
+          clearInterval(state.timerId);
+          state.timerId = null;
+          submitTest(true);
+          return;
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      els.timerDisplay.textContent = formatTime(state.remainingSeconds);
+    }
+
+    function countResults() {
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      state.questions.forEach((q, index) => {
+        const selected = state.answers[index];
+        if (selected === null) {
+          unattempted += 1;
+        } else if (selected === q.correctIndex) {
+          correct += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+
+      const score = correct;
+      const percentage = (score / state.questions.length) * 100;
+      const marks = score * config.marksPerQuestion;
+
+      return { correct, wrong, unattempted, score, percentage, marks };
+    }
+
+    function renderResults(autoSubmitted = false) {
+      const results = countResults();
+      const candidate = state.candidateName || "Candidate";
+      els.resultMeta.innerHTML = `
+        <strong>${candidate}</strong> • ${state.candidateGroup} • ${config.subject} •
+        ${config.topic} • ${config.subTopic}${autoSubmitted ? " • Auto-submitted at 00:00" : ""}
+      `;
+
+      els.scoreValue.textContent = `${results.score}/${state.questions.length}`;
+      els.percentageValue.textContent = `${results.percentage.toFixed(0)}%`;
+      els.marksValue.textContent = `${results.marks.toFixed(results.marks % 1 === 0 ? 0 : 1)}/100`;
+      els.correctValue.textContent = String(results.correct);
+      els.wrongValue.textContent = String(results.wrong);
+      els.unattemptedValue.textContent = String(results.unattempted);
+
+      els.reviewList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      state.questions.forEach((q, index) => {
+        const selected = state.answers[index];
+        let statusText = "Unattempted";
+        let statusClass = "status-unanswered";
+
+        if (selected === q.correctIndex) {
+          statusText = "Correct";
+          statusClass = "status-correct";
+        } else if (selected !== null) {
+          statusText = "Wrong";
+          statusClass = "status-wrong";
+        }
+
+        const selectedText = selected === null ? "No answer selected" : `${letters[selected]}. ${q.options[selected]}`;
+        const correctText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML = `
+          <div class="review-top">
+            <div>
+              <div class="question-number">Question ${index + 1} • ${q.section}</div>
+              <div class="question-text">${q.question}</div>
+            </div>
+            <span class="status-pill ${statusClass}">${statusText}</span>
+          </div>
+          <div class="answer-block">
+            <div><strong>Your Answer:</strong> ${selectedText}</div>
+            <div><strong>Correct Answer:</strong> ${correctText}</div>
+            <div><strong>Explanation:</strong> ${q.explanation}</div>
+          </div>
+        `;
+        els.reviewList.appendChild(card);
+      });
+    }
+
+    function submitTest(autoSubmitted = false) {
+      if (state.submitted) return;
+      state.submitted = true;
+
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+
+      els.submitModal.classList.remove("active");
+      renderResults(autoSubmitted);
+      showScreen(els.resultScreen);
+    }
+
+    function resetTest() {
+      state.candidateName = "";
+      state.candidateGroup = "SS 1–3";
+      state.questions = [];
+      state.answers = [];
+      state.currentIndex = 0;
+      state.remainingSeconds = config.durationMinutes * 60;
+      state.submitted = false;
+
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+
+      els.candidateName.value = "";
+      els.candidateGroup.value = "SS 1–3";
+      updateTimerDisplay();
+      showScreen(els.landingScreen);
+    }
+
+    els.startBtn.addEventListener("click", () => {
+      const name = els.candidateName.value.trim();
+      if (!name) {
+        alert("Please enter the candidate's full name.");
+        els.candidateName.focus();
+        return;
+      }
+
+      state.candidateName = name;
+      state.candidateGroup = els.candidateGroup.value;
+      state.questions = prepareQuestions();
+      state.answers = Array(state.questions.length).fill(null);
+      state.currentIndex = 0;
+      state.remainingSeconds = config.durationMinutes * 60;
+      state.submitted = false;
+
+      showScreen(els.examScreen);
+      renderQuestion();
+      startTimer();
+    });
+
+    els.prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    els.nextBtn.addEventListener("click", () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      }
+    });
+
+    els.submitBtn.addEventListener("click", () => {
+      els.submitModal.classList.add("active");
+    });
+
+    els.cancelSubmitBtn.addEventListener("click", () => {
+      els.submitModal.classList.remove("active");
+    });
+
+    els.confirmSubmitBtn.addEventListener("click", () => {
+      submitTest(false);
+    });
+
+    els.restartBtn.addEventListener("click", () => {
+      resetTest();
+    });
+
+    els.submitModal.addEventListener("click", (event) => {
+      if (event.target === els.submitModal) {
+        els.submitModal.classList.remove("active");
+      }
+    });
+
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
